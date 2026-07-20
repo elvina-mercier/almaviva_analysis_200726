@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocca × Alma Viva — Analyse de performance</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --soft-linen:#EDEBE5;
+  --light-beige:#F4F2EF;
+  --sky-haze:#DBE4EA;
+  --pulse-blue:#3568F6;
+  --dark-blue:#0B355F;
+  --dark-black:#111011;
+  --white:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--soft-linen);
+  color:var(--dark-black);
+  font-size:15px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== Header ===== */
+header{
+  background:var(--dark-blue);
+  color:var(--white);
+  padding:56px 32px 48px;
+  position:relative;
+  overflow:hidden;
+}
+header .wire{position:absolute;inset:0;pointer-events:none;opacity:.35}
+.header-inner{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:36px}
+.brand svg{display:block}
+.brand span{font-weight:600;font-size:22px;letter-spacing:.2px}
+header .kicker{
+  font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:#9DB8D6;margin-bottom:14px;
+}
+header h1{
+  font-family:'Crimson Pro',serif;font-weight:500;
+  font-size:clamp(34px,5vw,52px);line-height:1.12;max-width:780px;
+}
+header p.sub{margin-top:18px;font-size:15px;color:#C6D5E6;max-width:680px}
+
+/* ===== Tabs ===== */
+nav{
+  background:var(--dark-blue);
+  position:sticky;top:0;z-index:50;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.tabs{max-width:1080px;margin:0 auto;display:flex;gap:4px;padding:0 32px;overflow-x:auto}
+.tab{
+  appearance:none;background:none;border:none;cursor:pointer;
+  font-family:'Inter',sans-serif;font-size:13.5px;font-weight:500;
+  color:#A8BDD6;padding:16px 18px 14px;white-space:nowrap;
+  border-bottom:3px solid transparent;transition:color .15s,border-color .15s;
+}
+.tab:hover{color:var(--white)}
+.tab.active{color:var(--white);border-bottom-color:var(--pulse-blue);font-weight:600}
+.tab .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;
+  background:rgba(255,255,255,.12);font-size:11px;font-weight:600;margin-right:8px;
+}
+.tab.active .num{background:var(--pulse-blue);color:#fff}
+
+/* ===== Layout ===== */
+main{max-width:1080px;margin:0 auto;padding:48px 32px 80px}
+.panel{display:none}
+.panel.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h2{
+  font-family:'Crimson Pro',serif;font-weight:500;color:var(--dark-blue);
+  font-size:32px;line-height:1.2;margin-bottom:8px;
+}
+h3{
+  font-family:'Crimson Pro',serif;font-weight:500;color:var(--dark-blue);
+  font-size:23px;margin:44px 0 14px;
+}
+h4{font-size:14px;font-weight:600;color:var(--dark-blue);margin:26px 0 10px}
+.lede{color:#4A4A48;font-size:15.5px;max-width:760px;margin-bottom:30px}
+p{margin-bottom:14px;max-width:820px}
+strong{font-weight:600;color:var(--dark-black)}
+.section-kicker{
+  font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--pulse-blue);margin-bottom:10px;
+}
+.snum{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:8px;background:var(--pulse-blue);
+  color:#fff;font-family:'Inter',sans-serif;font-size:14px;font-weight:700;
+  vertical-align:middle;margin-right:12px;transform:translateY(-2px);
+}
+
+/* ===== Cards ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:24px 0 8px}
+.card{
+  background:var(--white);border-radius:14px;padding:22px 20px 18px;
+  border:1px solid rgba(11,53,95,.08);
+}
+.card .big{
+  font-family:'Crimson Pro',serif;font-weight:500;
+  font-size:38px;line-height:1;color:var(--dark-blue);margin-bottom:6px;
+}
+.card .big em{font-style:normal;color:var(--pulse-blue)}
+.card .lbl{font-size:12.5px;font-weight:600;color:var(--dark-blue);margin-bottom:4px}
+.card .det{font-size:12.5px;color:#6B6B68;line-height:1.5}
+.card.blue{background:var(--pulse-blue);border-color:var(--pulse-blue)}
+.card.blue .big,.card.blue .lbl{color:#fff}
+.card.blue .det{color:#D6E1FD}
+.card.navy{background:var(--dark-blue);border-color:var(--dark-blue)}
+.card.navy .big,.card.navy .lbl{color:#fff}
+.card.navy .big em{color:#7EA4F9}
+.card.navy .det{color:#B9CBDF}
+
+/* ===== Chart cards ===== */
+.chart-card{
+  background:var(--white);border-radius:14px;border:1px solid rgba(11,53,95,.08);
+  padding:24px 26px 20px;margin:20px 0;
+}
+.chart-card .chart-title{
+  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--dark-blue);margin-bottom:16px;
+}
+canvas{max-width:100%}
+.footnote{font-size:12.5px;color:#6B6B68;margin-top:14px;line-height:1.55}
+
+/* ===== Boxes ===== */
+.box{
+  background:var(--sky-haze);border-radius:14px;
+  padding:22px 26px;margin:22px 0;max-width:1080px;
+}
+.box .box-title{font-weight:700;font-size:13px;color:var(--dark-blue);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.box p{max-width:none}
+.box p:last-child{margin-bottom:0}
+.callout{
+  border-left:4px solid var(--pulse-blue);
+  background:var(--white);border-radius:0 14px 14px 0;
+  padding:18px 24px;margin:22px 0;
+}
+.callout p{max-width:none}
+.callout p:last-child{margin-bottom:0}
+
+/* Objectifs / contexte */
+.objectifs{
+  background:var(--dark-blue);border-radius:16px;color:#fff;
+  padding:28px 30px;margin:0 0 12px;position:relative;overflow:hidden;
+}
+.objectifs .wire2{position:absolute;inset:0;pointer-events:none;opacity:.25}
+.objectifs .o-inner{position:relative;z-index:1}
+.objectifs .box-title{color:#9DB8D6;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.objectifs p{color:#E5EDF7;max-width:none;margin-bottom:8px}
+.objectifs strong{color:#fff}
+.objectifs .up{color:#8FDCB4;font-weight:600}
+.config-line{border-top:1px solid rgba(255,255,255,.18);margin-top:14px;padding-top:14px;font-size:13.5px;color:#C6D5E6}
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;padding:3px 11px;
+  border-radius:999px;margin:2px 6px 2px 0;white-space:nowrap;
+}
+.badge.g{background:#E2F0E4;color:#1F6B33}
+.badge.o{background:#FBE9E4;color:#B4472A}
+.badge.r{background:#F6D9D4;color:#8E2F17}
+.badge.b{background:var(--sky-haze);color:var(--dark-blue)}
+
+/* ===== Tables ===== */
+.tbl-wrap{overflow-x:auto;margin:20px 0 6px;border-radius:12px;border:1px solid rgba(11,53,95,.1)}
+table{width:100%;border-collapse:collapse;background:var(--white);font-size:13.5px}
+th{
+  background:var(--dark-blue);color:#fff;text-align:left;
+  font-weight:600;font-size:12px;letter-spacing:.04em;
+  padding:12px 16px;white-space:nowrap;
+}
+td{padding:11px 16px;border-top:1px solid #EFECE6;vertical-align:top}
+tr:nth-child(even) td{background:var(--light-beige)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.alert{color:#B4472A;font-weight:700}
+.tbl-scroll{max-height:460px;overflow-y:auto}
+.tbl-scroll th{position:sticky;top:0}
+
+/* ===== CSAT ===== */
+.csat{
+  background:var(--pulse-blue);border-radius:16px;color:#fff;
+  padding:28px 30px;margin:36px 0;
+}
+.csat .box-title{color:#D6E1FD;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+.csat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;text-align:center}
+.csat-grid .n{font-family:'Crimson Pro',serif;font-weight:500;font-size:36px;line-height:1}
+.csat-grid .s{font-size:12.5px;color:#D6E1FD;margin-top:6px}
+
+/* ===== Leviers ===== */
+.lever{
+  background:var(--white);border-radius:16px;border:1px solid rgba(11,53,95,.1);
+  padding:26px 28px;margin:16px 0;position:relative;
+}
+.lever.featured{border:2px solid var(--pulse-blue)}
+.lever .lever-badge{
+  display:inline-block;background:var(--pulse-blue);color:#fff;
+  font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 12px;border-radius:999px;margin-bottom:10px;
+}
+.lever .lever-badge.alt{background:var(--dark-blue)}
+.lever h3{margin:0 0 6px;font-size:23px}
+.lever p{margin-bottom:0;max-width:none;font-size:14px;color:#3D3D3B}
+.lever .when{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8B95A3;margin-bottom:8px}
+
+footer{
+  background:var(--dark-blue);color:#A8BDD6;
+  font-size:12.5px;padding:28px 32px;text-align:center;
+}
+footer .f-inner{max-width:1080px;margin:0 auto}
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="wire" viewBox="0 0 1400 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-50,260 C250,340 420,40 700,120 C980,200 1080,-60 1460,60" fill="none" stroke="#3568F6" stroke-width="1.5" opacity=".8"></path>
+    <path d="M-50,120 C300,-40 620,300 900,180 C1120,90 1260,220 1460,150" fill="none" stroke="#ffffff" stroke-width="1" opacity=".5"></path>
+  </svg>
+  <div class="header-inner">
+    <div class="brand">
+      <svg width="84" height="84" viewBox="0 0 235 235" xmlns="http://www.w3.org/2000/svg">
+        <path d="M156.194 78.6097C157.036 78.2855 157.901 78.1536 158.757 78.2892C159.621 78.4262 160.349 78.8162 160.935 79.3364C162.046 80.3222 162.668 81.787 163.046 83.1055C163.818 85.7979 163.897 89.0775 163.871 90.7292V90.7473L163.87 90.7654C163.627 97.6177 161.842 106.495 158.258 114.515C154.71 122.456 149.273 129.824 141.542 133.34C139.204 140.785 136.086 147.568 131.245 152.184L131.234 152.196L131.222 152.207C123.416 159.386 112.854 156.574 105.7 150.617V150.616C96.068 142.879 89.8218 130.446 86.2829 118.452V118.451C83.7652 110.018 82.4489 101.451 82.0475 94.8485V94.8478C81.8025 90.7727 81.8818 87.4238 82.2419 85.023C82.4198 83.8373 82.6824 82.7697 83.0737 81.9371C83.3509 81.3475 83.8882 80.4737 84.8375 80.0921L84.9586 79.971L85.6164 79.9035C86.7981 79.7832 87.7036 80.4655 88.228 80.9667C88.8098 81.5229 89.363 82.2802 89.8924 83.1214C90.9601 84.8179 92.1694 87.247 93.5266 90.1642C95.7014 94.7952 98.3462 100.687 101.585 106.586L101.593 106.602L101.601 106.618C105.377 113.813 110.941 121.585 117.62 126.571C123.866 131.233 130.921 133.366 138.499 130.577C139.041 128.743 139.55 126.847 140.035 124.905C142.539 114.868 144.442 103.506 147.545 94.4982C148.356 91.9783 149.388 88.731 150.675 85.8447C151.322 84.3953 152.055 82.9866 152.888 81.7761C153.712 80.5792 154.703 79.4739 155.904 78.7511L156.043 78.6677L156.194 78.6097ZM86.1778 84.2579C86.0853 84.6034 85.9948 85.0389 85.9145 85.5742C85.6083 87.6158 85.5163 90.6771 85.7535 94.6237L85.8362 95.8348C86.287 101.796 87.4803 109.247 89.6183 116.632L89.8431 117.395L89.8446 117.401C93.2299 128.874 99.0554 140.314 107.639 147.407L108.049 147.742L108.063 147.752L108.076 147.764C114.573 153.174 122.887 154.806 128.688 149.491C132.364 145.984 135.007 140.889 137.117 134.879C129.071 136.852 121.65 134.213 115.399 129.547C108.11 124.106 102.23 115.808 98.3132 108.343V108.342C95.0099 102.321 92.303 96.294 90.1658 91.743L90.1629 91.7365C88.8051 88.8178 87.68 86.5779 86.7493 85.0991C86.537 84.7619 86.3461 84.4841 86.1778 84.2579ZM158.176 81.9567C158.103 81.9451 157.949 81.9381 157.684 82.0205C157.15 82.3794 156.563 82.9871 155.947 83.8815C155.288 84.8386 154.661 86.0258 154.067 87.3575C152.875 90.0295 151.903 93.0794 151.076 95.6477L151.071 95.6659L151.064 95.684C148.016 104.519 146.259 115.295 143.637 125.803C143.429 126.636 143.215 127.467 142.995 128.294C148.086 124.912 152.03 119.35 154.868 113C158.244 105.444 159.93 97.0464 160.159 90.6487C160.182 89.0721 160.089 86.2625 159.477 84.1288C159.162 83.0292 158.785 82.3929 158.471 82.1141C158.345 82.0022 158.253 81.969 158.176 81.9567Z" fill="#3568F6"></path>
+      </svg>
+      <span>Vocca</span>
+    </div>
+    <div class="kicker">Analyse de performance — rapport généré le 20 juillet 2026</div>
+    <h1>Alma Viva<span style="color:#7EA4F9"> — groupe d'imagerie médicale, 2 centres</span></h1>
+    <p class="sub">Période analysée&nbsp;: 15 juin – 20 juillet 2026 (5 semaines complètes + la journée du 20 juillet).</p>
+  </div>
+</header>
+
+<nav>
+  <div class="tabs">
+    <button class="tab active" data-panel="p1"><span class="num">1</span>Appels entrants</button>
+    <button class="tab" data-panel="p2"><span class="num">2</span>Confirmations de RDV</button>
+    <button class="tab" data-panel="p3"><span class="num">3</span>Recommandations et produit</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ================= ONGLET 1 : APPELS ENTRANTS ================= -->
+<section class="panel active" id="p1">
+
+  <div class="objectifs">
+    <svg class="wire2" viewBox="0 0 1400 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-50,260 C250,340 420,40 700,120 C980,200 1080,-60 1460,60" fill="none" stroke="#3568F6" stroke-width="1.5"></path>
+    </svg>
+    <div class="o-inner">
+      <div class="box-title">Contexte</div>
+      <p>Alma Viva est un groupe d'imagerie médicale (IRM, scanner) composé de 2 centres&nbsp;: le Service IRM et Scanner de la clinique Axium et la Clinique de l'Alma - Service Imagerie. Vocca gère la prise d'appel entrante sur les deux centres, avec un volume nettement plus élevé sur Axium (83&nbsp;% des appels de la période).</p>
+      <div class="config-line">
+        <strong style="color:#fff">Configuration actuelle des motifs (720 motifs configurés, 2 centres)&nbsp;:</strong><br>
+        <span class="badge g">286 Automatisé (39,7&nbsp;%)</span>
+        <span class="badge o">33 Création de tâche (4,6&nbsp;%)</span>
+        <span class="badge r">395 Indisponible (54,9&nbsp;%)</span>
+        <span class="badge b">6 Transfert (0,8&nbsp;%)</span><br>
+        La part de motifs Indisponible est élevée (54,9&nbsp;%), ce qui est cohérent avec la nature de l'activité&nbsp;: en imagerie, de nombreux motifs nécessitent une vérification clinique (contre-indications, injections, allergies) que le bot ne peut pas traiter seul. Cette part varie fortement selon le centre&nbsp;: 63,4&nbsp;% à Axium contre 46,2&nbsp;% à l'Alma — ce qui explique une bonne partie de l'écart de taux d'automatisation entre les deux centres (65,6&nbsp;% contre 73,9&nbsp;%, voir comparatif ci-dessous).
+      </div>
+    </div>
+  </div>
+
+  <h3><span class="snum">1</span>Vue d'ensemble</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="big">8&nbsp;060</div>
+      <div class="lbl">Appels reçus</div>
+      <div class="det">dont 947 transférés (11,7&nbsp;%)</div>
+    </div>
+    <div class="card blue">
+      <div class="big">66,9&nbsp;%</div>
+      <div class="lbl">Taux d'automatisation</div>
+      <div class="det">5&nbsp;395 appels traités en autonomie</div>
+    </div>
+    <div class="card navy">
+      <div class="big">855</div>
+      <div class="lbl">Rendez-vous pris</div>
+      <div class="det">sur la période</div>
+    </div>
+    <div class="card">
+      <div class="big"><em>24,8&nbsp;%</em></div>
+      <div class="lbl">Taux de transformation</div>
+      <div class="det">sur les appels avec intention de RDV</div>
+    </div>
+  </div>
+
+  <div class="csat">
+    <div class="box-title">Satisfaction patient (CSAT)</div>
+    <div class="csat-grid">
+      <div><div class="n">4,2 / 5</div><div class="s">note CSAT moyenne — très bonne</div></div>
+      <div><div class="n">809</div><div class="s">réponses patients sur la période</div></div>
+      <div><div class="n">2 centres</div><div class="s">note agrégée au niveau groupe</div></div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Évolution hebdomadaire — appels reçus &amp; taux d'automatisation</div>
+    <canvas id="chartOverview" height="110"></canvas>
+    <div class="footnote">Semaine du 20 juillet partielle (1 journée, rapport généré ce jour-là).</div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Comparatif par centre</div>
+    <div class="tbl-wrap" style="margin-top:0">
+      <table>
+        <thead><tr><th>Centre</th><th class="num">Appels</th><th class="num">Taux d'automatisation</th><th class="num">RDV pris</th><th class="num">Taux de transfo.</th></tr></thead>
+        <tbody id="clinicTableBody"></tbody>
+      </table>
+    </div>
+    <div class="footnote">L'Alma, avec un volume nettement plus faible (1&nbsp;337 appels contre 6&nbsp;723 à Axium), affiche un taux d'automatisation (73,8&nbsp;% vs 65,6&nbsp;%) et un taux de transformation (34,6&nbsp;% vs 23,5&nbsp;%) nettement supérieurs — cohérent avec sa configuration de motifs plus largement ouverte à l'automatisation (50,4&nbsp;% Automatisé contre 29,2&nbsp;% à Axium).</div>
+  </div>
+
+  <h3><span class="snum">2</span>Statistiques d'appels — motifs</h3>
+  <div class="chart-card">
+    <div class="chart-title">Répartition des appels par motif</div>
+    <canvas id="chartMotives" height="155"></canvas>
+    <div class="footnote">«&nbsp;Demande d'information / abandon d'appel&nbsp;» regroupe les appels sans interaction. «&nbsp;Transfert automatique&nbsp;» correspond aux motifs directement configurés en transfert vers le secrétariat.</div>
+  </div>
+
+  <h3><span class="snum">3</span>Statistiques de rendez-vous</h3>
+  <div class="cards">
+    <div class="card navy">
+      <div class="big">855</div>
+      <div class="lbl">RDV pris sur la période</div>
+    </div>
+    <div class="card blue">
+      <div class="big">24,8&nbsp;%</div>
+      <div class="lbl">Taux de transformation</div>
+    </div>
+    <div class="card">
+      <div class="big">121</div>
+      <div class="lbl">RDV pris hors horaires</div>
+      <div class="det">14,2&nbsp;% des RDV pris</div>
+    </div>
+    <div class="card">
+      <div class="big">3&nbsp;450</div>
+      <div class="lbl">Appels avec intention de RDV</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Évolution hebdomadaire — RDV pris &amp; taux de transformation</div>
+    <canvas id="chartRdv" height="110"></canvas>
+    <div class="footnote">Semaine du 20 juillet partielle (1 journée).</div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Répartition des RDV pris par motif</div>
+    <div class="tbl-wrap" style="margin-top:0">
+      <table>
+        <thead><tr><th>Motif</th><th class="num">RDV pris</th><th class="num">% du total</th></tr></thead>
+        <tbody id="motiveTableBody"></tbody>
+      </table>
+    </div>
+    <div class="footnote">Top 10 motifs (sur 107 motifs distincts) représentant 53,4&nbsp;% des RDV pris&nbsp;; les 97 motifs restants sont regroupés dans la longue traîne (46,6&nbsp;%, non détaillés) — une dispersion attendue en imagerie, où chaque type d'examen (IRM, scanner, infiltration...) constitue un motif distinct.</div>
+  </div>
+
+  <h4>Répartition des RDV pris par agenda (praticien)</h4>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+    <div class="chart-card" style="margin:20px 0 0">
+      <div class="chart-title">Axium — 14 agendas</div>
+      <canvas id="chartAgendaAxium" height="135"></canvas>
+    </div>
+    <div class="chart-card" style="margin:20px 0 0">
+      <div class="chart-title">Clinique de l'Alma — 7 agendas</div>
+      <canvas id="chartAgendaAlma" height="135"></canvas>
+    </div>
+  </div>
+  <p class="footnote">La charge se répartit sur un nombre significatif de praticiens à Axium (top 8 = 83,2&nbsp;% des RDV, 6 agendas restants regroupés en «&nbsp;Autres&nbsp;»), tandis qu'à l'Alma elle est concentrée sur 2 praticiens principaux (COHEN LIBRADER Annie et GUTH Axel, 73&nbsp;% des RDV du centre à eux deux).</p>
+
+  <h3><span class="snum">4</span>Pourquoi les rendez-vous n'aboutissent-ils pas&nbsp;?</h3>
+  <div class="chart-card">
+    <div class="chart-title">À quelle étape du parcours les appels sont-ils abandonnés&nbsp;?</div>
+    <canvas id="chartFunnel" height="155"></canvas>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Raisons détaillées — appels avec intention de RDV n'ayant pas abouti à un RDV</div>
+    <canvas id="chartReasons" height="175"></canvas>
+  </div>
+
+  <div class="callout">
+    <p><strong>La disponibilité, plus que la configuration des motifs, explique l'essentiel des échecs.</strong> Créneaux refusés (25,8&nbsp;%) et absence de disponibilité (9,9&nbsp;%) pèsent ensemble 35,7&nbsp;% des appels booking sans RDV — la première cause, devant les demandes explicites de tâche du patient (19,8&nbsp;%) et les motifs bloqués en tâche (10,2&nbsp;%). Le funnel confirme ce constat&nbsp;: 45,5&nbsp;% des abandons surviennent à l'étape 5, après la présentation des créneaux — les patients vont jusqu'au bout du parcours mais ne trouvent pas de créneau qui leur convient, plutôt que d'abandonner dès le début de l'appel.</p>
+  </div>
+  <p class="footnote">Analyse fondée exclusivement sur les catégories agrégées calculées par Metabase (outcome / reason / étape du funnel). Aucun transcript individuel n'a été lu pour produire cette section.</p>
+
+  <h3><span class="snum">5</span>Analyse des tâches créées</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="big">1&nbsp;718</div>
+      <div class="lbl">Tâches créées sur la période</div>
+    </div>
+    <div class="card blue">
+      <div class="big">37,9&nbsp;%</div>
+      <div class="lbl">Tâches traitées le jour même</div>
+      <div class="det">cumulé depuis le déploiement</div>
+    </div>
+    <div class="card">
+      <div class="big">81h33</div>
+      <div class="lbl">Temps moyen de traitement</div>
+      <div class="det">cumulé depuis le déploiement</div>
+    </div>
+  </div>
+  <p class="footnote" style="margin-top:-4px">Ces deux derniers indicateurs proviennent d'une carte Metabase qui ne respecte pas le filtre de date choisi pour ce rapport&nbsp;: ils portent sur l'historique complet depuis le déploiement, pas sur la seule période du 15 juin au 20 juillet. Écart marqué entre centres&nbsp;: à Axium, 88h32 de traitement moyen et 34,3&nbsp;% traité le jour même&nbsp;; à l'Alma, 12h58 et 73,3&nbsp;%.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">Évolution hebdomadaire des tâches créées &amp; part traitée le jour même</div>
+    <canvas id="chartTasksWeekly" height="110"></canvas>
+    <div class="footnote">Le volume de tâches diminue sur les dernières semaines tandis que la part traitée le jour même progresse nettement (41,5&nbsp;% → 61,5&nbsp;% entre le 15 juin et le 13 juillet) — signe d'un meilleur suivi côté secrétariat sur la période récente. Semaine du 20 juillet partielle.</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+    <div class="chart-card" style="margin:20px 0 0">
+      <div class="chart-title">Répartition par catégorie</div>
+      <canvas id="chartTaskCategories" height="160"></canvas>
+    </div>
+    <div class="chart-card" style="margin:20px 0 0">
+      <div class="chart-title">Raison technique de création</div>
+      <canvas id="chartTaskReasons" height="125"></canvas>
+    </div>
+  </div>
+  <p class="footnote" style="margin-top:14px">Les catégories «&nbsp;Rendez-vous&nbsp;» (45,0&nbsp;%) et «&nbsp;Résultats&nbsp;» (15,0&nbsp;%) dominent le volume de tâches, cohérent avec une activité d'imagerie où les demandes de résultats d'examen sont fréquentes. La catégorie «&nbsp;Retard patient&nbsp;» (2,5&nbsp;%) désigne les patients signalant un retard à leur RDV, pas un retard médecin.</p>
+
+  <div class="box">
+    <div class="box-title">Note RGPD / confidentialité des données de santé</div>
+    <p>Ce rapport s'appuie exclusivement sur des indicateurs agrégés et des catégories déjà calculées par Metabase (motifs, raisons, catégories de tâches). Aucun transcript d'appel individuel n'a été lu ni reproduit pour produire cette analyse&nbsp;: les transcripts patients peuvent contenir des données de santé et des données d'identification, qui constituent des données de santé au sens du RGPD (catégorie particulière, art.&nbsp;9) — et le cas échéant des PHI au sens HIPAA. Si une analyse qualitative plus fine des transcripts est nécessaire, elle doit être réalisée en interne, avec un accès restreint, une base légale claire, une minimisation des données et une durée de conservation limitée.</p>
+  </div>
+</section>
+
+<!-- ================= ONGLET 2 : CONFIRMATION ================= -->
+<section class="panel" id="p2">
+
+  <div class="objectifs">
+    <svg class="wire2" viewBox="0 0 1400 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-50,260 C250,340 420,40 700,120 C980,200 1080,-60 1460,60" fill="none" stroke="#3568F6" stroke-width="1.5"></path>
+    </svg>
+    <div class="o-inner">
+      <div class="box-title">Contexte</div>
+      <p>Campagnes de confirmation de rendez-vous (SMS, WhatsApp, appel) chez Alma Viva. L'activité est portée presque exclusivement par le centre Axium (6&nbsp;355 actions sur 6&nbsp;376, soit 99,7&nbsp;% du volume)&nbsp;: la Clinique de l'Alma n'a qu'un volume test non représentatif (21 actions) sur la période — pas de comparatif par centre pertinent dans cet onglet.</p>
+      <p>À noter&nbsp;: un RDV traité peut correspondre à plusieurs actions envoyées selon la configuration retenue (par exemple un WhatsApp puis un appel de relance) — c'est pourquoi le nombre d'actions envoyées est toujours supérieur au nombre de RDV traités.</p>
+    </div>
+  </div>
+
+  <h3><span class="snum">1</span>Vue d'ensemble confirmations</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="big">6&nbsp;376</div>
+      <div class="lbl">Actions envoyées</div>
+      <div class="det">SMS + WhatsApp + appel</div>
+    </div>
+    <div class="card blue">
+      <div class="big">4&nbsp;277</div>
+      <div class="lbl">RDV traités</div>
+      <div class="det">3&nbsp;708 confirmés · 139 annulés</div>
+    </div>
+    <div class="card navy">
+      <div class="big">78,3&nbsp;%</div>
+      <div class="lbl">Taux de confirmation</div>
+      <div class="det">RDV confirmés / RDV traités</div>
+    </div>
+    <div class="card">
+      <div class="big"><em>80,8&nbsp;%</em></div>
+      <div class="lbl">Taux de réponse global</div>
+      <div class="det">RDV confirmés + annulés / RDV traités</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Évolution hebdomadaire — actions envoyées, RDV traités &amp; taux de réponse</div>
+    <canvas id="chartOutboundWeekly" height="110"></canvas>
+    <div class="footnote">Cette carte Metabase ne respecte pas nativement le filtre de date choisi pour ce rapport&nbsp;; les 6 semaines affichées ont été extraites manuellement de l'historique complet pour correspondre à la période du 15 juin au 20 juillet. Semaine du 20 juillet partielle (1 journée).</div>
+  </div>
+
+  <h3><span class="snum">2</span>Performance par canal</h3>
+  <div class="chart-card">
+    <div class="chart-title">Taux de réponse par canal</div>
+    <canvas id="chartOutboundChannel" height="95"></canvas>
+  </div>
+  <div class="callout">
+    <p><strong>Le WhatsApp domine largement le volume et la performance</strong> (65,7&nbsp;% de réponse, 4&nbsp;119 envois, 64,6&nbsp;% du volume outbound) face à l'appel (57,5&nbsp;%, 1&nbsp;719 envois) et au SMS, nettement moins performant (27,9&nbsp;% de réponse, 517 envois seulement). Une hiérarchie cohérente avec ce qu'on observe sur d'autres réseaux Vocca.</p>
+  </div>
+
+  <div class="box">
+    <div class="box-title">Note RGPD / confidentialité des données de santé</div>
+    <p>Les métriques de confirmation présentées ici sont agrégées (volumes et taux) — aucun contenu de message ou de conversation individuelle n'a été consulté pour produire cette section.</p>
+  </div>
+</section>
+
+<!-- ================= ONGLET 3 : RECOMMANDATIONS ET PRODUIT ================= -->
+<section class="panel" id="p3">
+
+  <div class="section-kicker">Leviers d'amélioration</div>
+  <h2 style="margin-bottom:6px">Pistes prioritaires pour Alma Viva</h2>
+  <p class="lede" style="margin-bottom:10px">↗ Taux de transformation · ↘ créneaux refusés · ↗ vitesse de traitement des tâches (Axium)</p>
+
+  <div class="lever featured">
+    <div class="lever-badge">★ Levier prioritaire</div>
+    <h3>Réduire les échecs liés à la disponibilité</h3>
+    <p>Créneaux refusés (25,8&nbsp;%) et absence de disponibilité (9,9&nbsp;%) représentent ensemble 35,7&nbsp;% des appels booking n'ayant pas abouti à un RDV — la première cause de non-transformation chez Alma Viva, devant les blocages liés à la configuration des motifs. Le funnel confirme le signal&nbsp;: 45,5&nbsp;% des abandons surviennent après la présentation des créneaux, pas en tout début d'appel. C'est un signal direct pour la fonctionnalité Liste d'attente (voir roadmap ci-dessous), qui proposerait automatiquement les créneaux libérés plutôt que de perdre ces demandes.</p>
+  </div>
+  <div class="lever">
+    <h3>Diagnostiquer le traitement des tâches à Axium</h3>
+    <p>Écart marqué entre centres sur le traitement des tâches (cumulé depuis le déploiement)&nbsp;: à Axium, temps moyen de 88h32 et seulement 34,3&nbsp;% traitées le jour même, contre 12h58 et 73,3&nbsp;% à l'Alma. Sur un volume de tâches par ailleurs bien plus élevé (2&nbsp;864 contre 292), ce délai mérite un diagnostic côté organisation du secrétariat — la tendance hebdomadaire récente est toutefois positive (part traitée le jour même en hausse de 41,5&nbsp;% à 61,5&nbsp;% entre le 15 juin et le 13 juillet, tous centres confondus).</p>
+  </div>
+  <div class="lever">
+    <h3>Revoir la part de motifs Indisponible, notamment à Axium</h3>
+    <p>54,9&nbsp;% des motifs configurés sont en Indisponible (63,4&nbsp;% à Axium contre 46,2&nbsp;% à l'Alma), un niveau élevé qui explique une bonne partie de l'écart de taux d'automatisation entre les deux centres. Une partie de ces motifs correspond probablement à une complexité clinique réelle (contre-indications, injections) mais une revue centre par centre permettrait d'identifier ceux qui pourraient être ouverts à l'automatisation avec des questions de triage adaptées.</p>
+  </div>
+  <div class="lever">
+    <h3>Comprendre le décrochage après présentation des créneaux</h3>
+    <p>45,5&nbsp;% des abandons du funnel booking ont lieu à l'étape 5 (après disponibilité), contre 21,6&nbsp;% à l'étape de sélection du motif et seulement 15,9&nbsp;% en tout début d'appel. Ce profil, atypique par rapport à d'autres réseaux Vocca où l'abandon est plus précoce, mérite une analyse qualitative (délais proposés trop longs&nbsp;? créneaux mal adaptés aux disponibilités patients&nbsp;?) pour cibler la bonne action corrective.</p>
+  </div>
+
+  <div class="section-kicker" style="margin-top:36px">Roadmap produit</div>
+  <h2 style="margin-bottom:6px;font-size:26px">À venir chez Vocca</h2>
+  <div class="lever">
+    <div class="when">Été 2026</div>
+    <h3 style="font-size:19px">Fonctionnalité de scénarios</h3>
+    <p>Meilleure gestion des cas hors motifs standards (urgences, règles spécifiques). Pertinent chez Alma Viva pour les motifs actuellement classés Indisponible du fait de règles cliniques spécifiques (contre-indications, injections) qui pourraient être gérées via un scénario dédié plutôt qu'un blocage systématique.</p>
+  </div>
+  <div class="lever">
+    <div class="when">Été 2026</div>
+    <h3 style="font-size:19px">Refonte du dashboard d'analytiques</h3>
+    <p>Nouvelle version de l'outil de reporting utilisé pour ce rapport — amélioration de l'outil lui-même, pas un levier propre à Alma Viva.</p>
+  </div>
+  <div class="lever">
+    <div class="when">Rentrée 2026</div>
+    <h3 style="font-size:19px">Liste d'attente</h3>
+    <p>Propose automatiquement les créneaux libérés aux patients en attente. Directement pertinent chez Alma Viva&nbsp;: créneaux refusés et absence de disponibilité pèsent 35,7&nbsp;% des échecs de prise de RDV, le signal le plus fort observé dans ce rapport.</p>
+  </div>
+  <div class="lever">
+    <div class="when">Rentrée 2026</div>
+    <h3 style="font-size:19px">Pré-admission</h3>
+    <p>Récupère en amont les documents et informations patient nécessaires à la consultation. Pertinent chez Alma Viva où les tâches liées aux documents (9,2&nbsp;%) et aux demandes de résultats (15,0&nbsp;%) représentent une part notable du volume — une activité d'imagerie s'appuyant souvent sur des documents et résultats d'examens antérieurs.</p>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <div class="f-inner">Rapport généré par Vocca à partir du dashboard Metabase «&nbsp;dashboard-elvina&nbsp;» — organisation Alma Viva · données agrégées (RGPD)</div>
+</footer>
+
+<script>
+/* ===== Palette Vocca ===== */
+const V = {
+  pulse:'#3568F6', dark:'#0B355F', mid:'#7EA4F9', soft:'#B7C9F2',
+  haze:'#DBE4EA', linen:'#EDEBE5', green:'#4E9A64', amber:'#C98A3D',
+  rust:'#B4472A', slate:'#6E8CA8', lilac:'#8B9CD6', sand:'#C9BFA8'
+};
+Chart.defaults.font.family = "'Inter',sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#4A4A48';
+
+document.querySelectorAll('.tab').forEach(function(tab){
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.panel).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ---- Section 1 : overview ---- */
+const weeks6 = ['15 juin','22 juin','29 juin','6 juil.','13 juil.','20 juil.'];
+const calls6 = [1692,1691,1731,1489,1169,288];
+const autoRate6 = [63.77,65.11,65.92,67.97,73.91,68.75];
+
+new Chart(document.getElementById('chartOverview'), {
+  type: 'bar',
+  data: {
+    labels: weeks6,
+    datasets: [
+      { label:'Appels reçus', data: calls6, backgroundColor:'rgba(53,104,246,0.30)', borderRadius:4, yAxisID:'y' },
+      { label:"Taux d'automatisation (%)", data: autoRate6, type:'line', borderColor:V.dark, backgroundColor:V.dark, tension:0.35, pointRadius:3, yAxisID:'y1' }
+    ]
+  },
+  options: {
+    responsive:true, interaction:{mode:'index',intersect:false},
+    scales:{
+      y:{ position:'left', title:{display:true,text:'Appels'}, grid:{color:'#E7E3DA'} },
+      y1:{ position:'right', title:{display:true,text:"Taux d'automatisation (%)"}, min:0, max:100, grid:{drawOnChartArea:false} }
+    },
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+const clinicTable = [
+["Service IRM et Scanner de la clinique Axium",6723,65.6,714,23.5],
+["Clinique de l'Alma - Service Imagerie",1337,73.8,141,34.6]
+];
+document.getElementById('clinicTableBody').innerHTML = clinicTable.map(r=>
+  `<tr><td>${r[0]}</td><td class="num">${r[1].toLocaleString('fr-FR')}</td><td class="num">${String(r[2]).replace('.',',')} %</td><td class="num">${r[3].toLocaleString('fr-FR')}</td><td class="num">${String(r[4]).replace('.',',')} %</td></tr>`
+).join('');
+
+/* ---- Section 2 : motifs ---- */
+const motiveLabels = ['Prise de RDV','Questions diverses','Demande d\'information / abandon d\'appel','Accueil / autre','Demande de transfert secrétariat','Confirmation de RDV','Annulation de RDV','Reprogrammation de RDV','Signalement de retard','Transfert automatique'];
+const motiveValues = [42.8,20.1,16.7,5.7,4.5,4.5,2.7,2.0,0.5,0.5];
+new Chart(document.getElementById('chartMotives'), {
+  type:'bar',
+  data:{ labels: motiveLabels, datasets:[{ label:'% des appels', data: motiveValues, backgroundColor:[V.pulse,V.slate,V.mid,V.amber,V.lilac,V.soft,V.dark,V.rust,V.sand,V.haze], borderRadius:5 }]},
+  options:{ indexAxis:'y', plugins:{legend:{display:false}, tooltip:{callbacks:{label:(c)=>c.raw+' %'}}}, scales:{x:{title:{display:true,text:'% des appels'}, grid:{color:'#E7E3DA'}}, y:{grid:{display:false}}} }
+});
+
+/* ---- Section 3 : RDV ---- */
+const rdv6 = [173,173,176,157,144,32];
+const transfo6 = [24.2,23.13,24.31,24.92,28.07,26.67];
+
+new Chart(document.getElementById('chartRdv'), {
+  type:'bar',
+  data:{
+    labels: weeks6,
+    datasets:[
+      { label:'RDV pris', data: rdv6, backgroundColor:'rgba(11,53,95,0.35)', borderRadius:4, yAxisID:'y' },
+      { label:'Taux de transformation (%)', data: transfo6, type:'line', borderColor:V.pulse, backgroundColor:V.pulse, tension:0.35, pointRadius:3, yAxisID:'y1' }
+    ]
+  },
+  options:{
+    responsive:true, interaction:{mode:'index',intersect:false},
+    scales:{
+      y:{position:'left', title:{display:true,text:'RDV pris'}, grid:{color:'#E7E3DA'}},
+      y1:{position:'right', title:{display:true,text:'Taux de transformation (%)'}, min:0, max:100, grid:{drawOnChartArea:false}}
+    },
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+const motiveTable = [
+["IRM Cérébral (cai, hypophyse) avec injection",87],
+["Coroscanner (Scanner Coronaire)",74],
+["Scanner thorax sans injection",73],
+["IRM pelvis féminin (adénomyose et/ou endométriose)",42],
+["Infiltration lombaire",37],
+["Scanner cérébral sans injection",37],
+["IRM rachis lombaire",34],
+["IRM genou",27],
+["IRM foie avec injection",24],
+["Scanner rachis lombaire",22],
+["Autres motifs (longue traîne, 97 motifs)",398]
+];
+const motiveTotal = 855;
+document.getElementById('motiveTableBody').innerHTML = motiveTable.map(r=>
+  `<tr><td>${r[0]}</td><td class="num">${r[1].toLocaleString('fr-FR')}</td><td class="num">${(r[1]/motiveTotal*100).toFixed(1).replace('.',',')} %</td></tr>`
+).join('');
+
+/* ---- Agendas par centre ---- */
+const agendaAxiumLabels = ['FABRY Bernard','TREUTENAERE Jean-Marc','MATHIEU Didier','ZUKOWSKI PAWEL (Capus)','PHAM Bernard','VOCHELET FRANCOIS','BEN NATHAN Marc','ABDEL WAHAB Cendos (Capus)','Autres agendas (6)'];
+const agendaAxiumValues = [126,87,84,70,68,68,49,42,120];
+new Chart(document.getElementById('chartAgendaAxium'), {
+  type:'bar',
+  data:{ labels: agendaAxiumLabels, datasets:[{ label:'RDV pris', data: agendaAxiumValues, backgroundColor:V.pulse, borderRadius:5 }]},
+  options:{ indexAxis:'y', plugins:{legend:{display:false}, tooltip:{callbacks:{label:(c)=>c.raw+' RDV'}}}, scales:{x:{title:{display:true,text:'RDV pris'},grid:{color:'#E7E3DA'}}, y:{grid:{display:false}}} }
+});
+
+const agendaAlmaLabels = ['COHEN LIBRADER Annie','GUTH Axel','KOSKAS Patricia','COHEN ARICHE Michèle','LE HIR Pierre','RADIOLOGUE DEFAUT (Alma)','VIANA ASSOUS PRISCILLIA'];
+const agendaAlmaValues = [57,46,16,11,5,4,2];
+new Chart(document.getElementById('chartAgendaAlma'), {
+  type:'bar',
+  data:{ labels: agendaAlmaLabels, datasets:[{ label:'RDV pris', data: agendaAlmaValues, backgroundColor:V.mid, borderRadius:5 }]},
+  options:{ indexAxis:'y', plugins:{legend:{display:false}, tooltip:{callbacks:{label:(c)=>c.raw+' RDV'}}}, scales:{x:{title:{display:true,text:'RDV pris'},grid:{color:'#E7E3DA'}}, y:{grid:{display:false}}} }
+});
+
+/* ---- Section 4 : funnel ---- */
+const funnelLabels = ['1. Identification / sélection du patient','2. Collecte identité patient','3. Sélection du motif','4. Sélection médecin / créneau','5. Après disponibilité (confirmation)'];
+const funnelValues = [15.9,16.6,21.6,0.4,45.5];
+new Chart(document.getElementById('chartFunnel'), {
+  type:'bar',
+  data:{ labels:funnelLabels, datasets:[{ label:'% des abandons', data:funnelValues, backgroundColor:[V.pulse,V.soft,V.mid,V.haze,V.dark], borderRadius:5 }]},
+  options:{ indexAxis:'y', plugins:{legend:{display:false}, tooltip:{callbacks:{label:(c)=>c.raw+' % des abandons'}}}, scales:{x:{title:{display:true,text:'% des abandons (booking)'},grid:{color:'#E7E3DA'}}, y:{grid:{display:false}}} }
+});
+
+const reasonLabels = ['Créneau refusé','Abandon précoce','Demande explicite du patient (tâche)','Motif bloqué en création de tâche','Aucune disponibilité','Motif non trouvé','Demande de transfert patient','Autres motifs (chacun < 2 %)'];
+const reasonValues = [25.8,23.7,19.8,10.2,9.9,4.6,4.5,1.5];
+new Chart(document.getElementById('chartReasons'), {
+  type:'bar',
+  data:{ labels:reasonLabels, datasets:[{ label:'% des appels booking sans RDV', data:reasonValues, backgroundColor:V.rust, borderRadius:5 }]},
+  options:{ indexAxis:'y', plugins:{legend:{display:false}, tooltip:{callbacks:{label:(c)=>c.raw+' %'}}}, scales:{x:{title:{display:true,text:'% des appels booking sans RDV'},grid:{color:'#E7E3DA'}}, y:{grid:{display:false}}} }
+});
+
+/* ---- Section 5 : tâches ---- */
+const taskWeeks = ['15 juin','22 juin','29 juin','6 juil.','13 juil.','20 juil.'];
+const taskValues = [436,400,442,310,239,52];
+const taskSameDay = [41.5,49.8,47.3,59.7,61.5,57.7];
+new Chart(document.getElementById('chartTasksWeekly'), {
+  type: 'bar',
+  data: {
+    labels: taskWeeks,
+    datasets: [
+      { label:'Tâches créées', data: taskValues, backgroundColor:'rgba(245,158,11,0.55)', borderRadius:4, yAxisID:'y' },
+      { label:'Traitées le jour même (%)', data: taskSameDay, type:'line', borderColor:V.dark, backgroundColor:V.dark, tension:0.35, pointRadius:3, yAxisID:'y1' }
+    ]
+  },
+  options:{
+    responsive:true, interaction:{mode:'index',intersect:false},
+    scales:{
+      y:{ position:'left', title:{display:true,text:'Tâches créées'}, grid:{color:'#E7E3DA'} },
+      y1:{ position:'right', title:{display:true,text:'Traitées le jour même (%)'}, min:0, max:100, grid:{drawOnChartArea:false} }
+    },
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+const taskCatLabels = ['Rendez-vous (générique)','Résultats','Document','WhatsApp','Urgence','Autre','Facturation','Annulation','Rappel demandé (Callback)','Retard patient','Professionnel de santé','Email'];
+const taskCatValues = [45.0,15.0,9.2,8.6,4.8,4.0,3.7,3.6,3.1,2.5,0.3,0.2];
+new Chart(document.getElementById('chartTaskCategories'), {
+  type:'doughnut',
+  data:{ labels: taskCatLabels, datasets:[{ data: taskCatValues, backgroundColor:[V.pulse,V.dark,V.mid,V.rust,V.amber,V.slate,V.lilac,V.soft,V.sand,V.haze,'#8FDCB4','#E7E3DA'], borderColor:'#FFFFFF', borderWidth:2 }]},
+  options:{ plugins:{ legend:{position:'bottom', labels:{boxWidth:12,font:{size:11}}}, tooltip:{callbacks:{label:(c)=>c.label+': '+c.raw+' %'}} } }
+});
+
+const taskReasonLabels = ['Demande explicite du patient','Motif bloqué en création de tâche','Autres raisons techniques'];
+const taskReasonValues = [75.3,23.7,1.0];
+new Chart(document.getElementById('chartTaskReasons'), {
+  type:'bar',
+  data:{ labels: taskReasonLabels, datasets:[{ label:'% des tâches', data: taskReasonValues, backgroundColor:V.pulse, borderRadius:5 }]},
+  options:{ indexAxis:'y', plugins:{legend:{display:false}, tooltip:{callbacks:{label:(c)=>c.raw+' %'}}}, scales:{x:{title:{display:true,text:'% des tâches'},grid:{color:'#E7E3DA'}}, y:{grid:{display:false}}} }
+});
+
+/* ---- Onglet confirmation ---- */
+const outboundWeeks = ['15 juin','22 juin','29 juin','6 juil.','13 juil.','20 juil.'];
+const sentOutbound = [784,798,827,597,696,87];
+const processedOutbound = [558,556,590,456,488,79];
+const responseRateOutbound = [76.5,76.1,76.6,77.6,77.0,68.4];
+
+new Chart(document.getElementById('chartOutboundWeekly'), {
+  type:'bar',
+  data:{
+    labels: outboundWeeks,
+    datasets:[
+      { label:'Actions envoyées', data: sentOutbound, backgroundColor:'rgba(53,104,246,0.30)', borderRadius:4, yAxisID:'y' },
+      { label:'RDV traités', data: processedOutbound, backgroundColor:'rgba(11,53,95,0.35)', borderRadius:4, yAxisID:'y' },
+      { label:'Taux de réponse (%)', data: responseRateOutbound, type:'line', borderColor:V.pulse, backgroundColor:V.pulse, tension:0.35, pointRadius:3, yAxisID:'y1' }
+    ]
+  },
+  options:{
+    responsive:true, interaction:{mode:'index',intersect:false},
+    scales:{
+      y:{position:'left', title:{display:true,text:'Volume'}, grid:{color:'#E7E3DA'}},
+      y1:{position:'right', title:{display:true,text:'Taux de réponse (%)'}, min:0, max:100, grid:{drawOnChartArea:false}}
+    },
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+const channelLabels = ['SMS','WhatsApp','Appel'];
+const channelValues = [27.9,65.7,57.5];
+const channelVolumes = [517,4119,1719];
+new Chart(document.getElementById('chartOutboundChannel'), {
+  type:'bar',
+  data:{ labels: channelLabels, datasets:[{ label:'Taux de réponse (%)', data: channelValues, backgroundColor:[V.sand,V.pulse,V.mid], borderRadius:5 }]},
+  options:{
+    indexAxis:'y',
+    plugins:{legend:{display:false}, tooltip:{callbacks:{label:(c)=>c.raw+' % de réponse ('+channelVolumes[c.dataIndex].toLocaleString('fr-FR')+' envois)'}}},
+    scales:{x:{title:{display:true,text:'Taux de réponse (%)'},grid:{color:'#E7E3DA'}}, y:{grid:{display:false}}}
+  }
+});
+</script>
+
+
+</body></html>
